@@ -1,0 +1,13 @@
+name: Build APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: flet-dev/setup-flet@v1
+      - run: flet build apk --project main.py --name "Fadhel AI"
+      - uses: actions/upload-artifact@v3
+        with:
+          name: Fadhel-APK
+          path: build/apk/app-release.apk
